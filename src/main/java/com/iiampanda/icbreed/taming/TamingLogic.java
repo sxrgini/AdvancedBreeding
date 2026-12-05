@@ -37,17 +37,87 @@ public final class TamingLogic {
         return self instanceof Mob a && Genetics.supports(a) && !ALLOW.get() && !a.level().isClientSide() && Genetics.isWild(a);
     }
 
+    private static Taming tm(Mob m) {
+        return m.getAttached(Genetics.TAMING);
+    }
+
+    private static void setTm(Mob m, Taming t) {
+        m.setAttached(Genetics.TAMING, t);
+    }
+
+    /** Wild babies remember the single adult they belong to. */
+    private static final java.util.Map<UUID, UUID> PENDING_PARENT = new java.util.HashMap<>();
+    private static final java.util.Map<UUID, Long> PARENT_MISSING = new java.util.HashMap<>();
+    private static final long PARENT_MISSING_TICKS = 600L;
+
+    /** Called when a baby is spawned next to a known adult, so it is linked to exactly that adult. */
+    static void linkPending(Mob baby, Mob parent) {
+        if (PENDING_PARENT.size() > 4096) PENDING_PARENT.clear();
+        PENDING_PARENT.put(baby.getUUID(), parent.getUUID());
+    }
+
     public static void onAdultDied(Mob dead) {
         if (Ages.isBaby(dead) || !(dead.level() instanceof ServerLevel level)) return;
-        if (!(dead.getLastHurtByMob() instanceof net.minecraft.world.entity.player.Player)) return;
-        AABB box = dead.getBoundingBox().inflate(PARENT_RANGE);
+        AABB box = dead.getBoundingBox().inflate(Math.max(64, PARENT_RANGE * 4));
         List<? extends Mob> babies = level.getEntitiesOfClass(babyClass(dead), box,
                 a -> a != dead && Ages.isBaby(a) && a.isAlive());
         for (Mob baby : babies) {
-            Taming t = baby.getAttached(Genetics.TAMING);
+            Taming t = tm(baby);
             if (t == null || t.tamed() || t.orphan()) continue;
-            baby.setAttached(Genetics.TAMING, t.withOrphan());
+            if (t.parent().isPresent() && !t.parent().get().equals(dead.getUUID())) continue;
+            if (t.parent().isEmpty() && !dead.getUUID().equals(PENDING_PARENT.get(baby.getUUID()))) continue;
+            setTm(baby, t.withOrphan());
+            PENDING_PARENT.remove(baby.getUUID());
         }
+    }
+
+    private static Class<? extends Mob> adultClass(Mob baby) {
+        return baby instanceof net.minecraft.world.entity.animal.frog.Tadpole ? net.minecraft.world.entity.animal.frog.Frog.class : baby.getClass();
+    }
+
+    /** Links a wild baby to one adult. A baby without a living parent counts as having lost it already. */
+    private static Taming resolveParent(ServerLevel level, Mob baby, Taming t) {
+        if (t.tamed() || t.orphan() || !Ages.isBaby(baby)) return t;
+        long now = level.getGameTime();
+        if (t.parent().isEmpty()) {
+            Mob parent = null;
+            UUID hinted = PENDING_PARENT.remove(baby.getUUID());
+            if (hinted != null && level.getEntity(hinted) instanceof Mob m && m.isAlive() && !Ages.isBaby(m)) parent = m;
+            if (parent == null) {
+                AABB box = baby.getBoundingBox().inflate(PARENT_RANGE);
+                double best = Double.MAX_VALUE;
+                for (Mob a : level.getEntitiesOfClass(adultClass(baby), box,
+                        a -> a != baby && a.isAlive() && !Ages.isBaby(a) && Genetics.supports(a) && Genetics.isWild(a))) {
+                    double d = a.distanceToSqr(baby);
+                    if (d < best) {
+                        best = d;
+                        parent = a;
+                    }
+                }
+            }
+            Taming next = parent == null ? t.withOrphan() : t.withParent(parent.getUUID());
+            setTm(baby, next);
+            return next;
+        }
+        UUID pid = t.parent().get();
+        net.minecraft.world.entity.Entity pe = level.getEntity(pid);
+        if (pe instanceof Mob m && m.isAlive() && !Ages.isBaby(m)) {
+            PARENT_MISSING.remove(baby.getUUID());
+            return t;
+        }
+        if (pe != null && !pe.isAlive()) {
+            Taming next = t.withOrphan();
+            setTm(baby, next);
+            return next;
+        }
+        Long since = PARENT_MISSING.putIfAbsent(baby.getUUID(), now);
+        if (since != null && now - since >= PARENT_MISSING_TICKS) {
+            PARENT_MISSING.remove(baby.getUUID());
+            Taming next = t.withOrphan();
+            setTm(baby, next);
+            return next;
+        }
+        return t;
     }
 
     public static void onFed(Mob animal, UUID player) {
@@ -85,6 +155,7 @@ public final class TamingLogic {
             ensureYoung(level, animal, t.orphan() || t.started() ? GROWN_YOUNG_CHANCE : IcBreedConfig.get().youngSpawnChance);
             t = animal.getAttached(Genetics.TAMING);
         }
+        if (Ages.isBaby(animal) && !t.orphan()) t = resolveParent(level, animal, t);
         if (Ages.isBaby(animal) && !t.orphan()) {
             holdAsBaby(animal);
             return false;
@@ -189,6 +260,7 @@ public final class TamingLogic {
                 if (baby instanceof net.minecraft.world.entity.animal.frog.Tadpole) baby.setPersistenceRequired();
                 baby.snapTo(x, y, z, adult.getRandom().nextFloat() * 360.0F, 0.0F);
                 level.addFreshEntityWithPassengers(baby);
+                linkPending(baby, adult);
             }
         }
         adult.setAttached(Genetics.TAMING, t.withYoung());
