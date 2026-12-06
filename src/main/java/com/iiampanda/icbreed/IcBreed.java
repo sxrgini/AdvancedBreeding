@@ -64,6 +64,7 @@ public class IcBreed implements ModInitializer {
         PayloadTypeRegistry.playS2C().register(OpenGeneticsPayload.TYPE, OpenGeneticsPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(com.iiampanda.icbreed.net.RulesSyncPayload.TYPE, com.iiampanda.icbreed.net.RulesSyncPayload.CODEC);
         ServerTickEvents.END_SERVER_TICK.register(com.iiampanda.icbreed.config.Rules::tick);
+        ServerTickEvents.END_SERVER_TICK.register(com.iiampanda.icbreed.traits.Cull::tick);
         PayloadTypeRegistry.playS2C().register(com.iiampanda.icbreed.net.StayStatePayload.TYPE, com.iiampanda.icbreed.net.StayStatePayload.CODEC);
         PayloadTypeRegistry.playC2S().register(OpenInventoryPayload.TYPE, OpenInventoryPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(com.iiampanda.icbreed.net.OpenGuiPayload.TYPE, com.iiampanda.icbreed.net.OpenGuiPayload.CODEC);
@@ -100,7 +101,8 @@ public class IcBreed implements ModInitializer {
         ServerPlayNetworking.registerGlobalReceiver(UpgradeTraitPayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
             if (player.level().getEntity(payload.entityId()) instanceof net.minecraft.world.entity.Mob animal && Genetics.supports(animal) && player.distanceToSqr(animal) <= 64) {
-                Genetics.tryUpgrade(animal, payload.traitId());
+                if (com.iiampanda.icbreed.traits.StayPut.isOwner(animal, player)) Genetics.tryUpgrade(animal, payload.traitId());
+                else player.sendSystemMessage(Component.translatable("advbreeding.traits.not_owner"));
             }
         });
 
@@ -180,11 +182,14 @@ public class IcBreed implements ModInitializer {
                 com.iiampanda.icbreed.config.Rules.sendTo(joined);
                 return;
             }
-            if (entity instanceof net.minecraft.world.entity.Mob mob && mob.hasAttached(Genetics.CULL) && !mob.isLeashed() && !mob.hasCustomName()) {
-                world.getServer().execute(mob::discard);
+            if (entity instanceof net.minecraft.world.entity.Mob mob && com.iiampanda.icbreed.traits.Cull.marked(mob)) {
+                com.iiampanda.icbreed.traits.Cull.queue(mob);
                 return;
             }
-            if (entity instanceof net.minecraft.world.entity.Mob mob && Genetics.supports(mob)) Genetics.onLoad(mob);
+            if (entity instanceof net.minecraft.world.entity.Mob mob && Genetics.supports(mob)) {
+                Genetics.onLoad(mob);
+                com.iiampanda.icbreed.taming.TamingLogic.onBabyLoad(mob);
+            }
         });
 
         UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
@@ -314,6 +319,8 @@ public class IcBreed implements ModInitializer {
                 TraitActions.upkeep(level, animal, fx);
                 com.iiampanda.icbreed.traits.PoisonTouch.track(animal, fx);
                 com.iiampanda.icbreed.traits.StayPut.followUpkeep(animal);
+                com.iiampanda.icbreed.traits.FoodTrough.tick(level, animal);
+                com.iiampanda.icbreed.traits.Shelter.tick(level, animal);
                 if (animal instanceof net.minecraft.world.entity.ambient.Bat bat) com.iiampanda.icbreed.traits.BatBreeding.tick(level, bat);
                 com.iiampanda.icbreed.traits.AttackTames.tick(animal, level);
                 Genetics.tickPregnancy(level, animal);

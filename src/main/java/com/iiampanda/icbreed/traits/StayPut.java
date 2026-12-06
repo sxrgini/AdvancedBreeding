@@ -137,6 +137,9 @@ public final class StayPut {
         } else if (mob instanceof Camel c) {
             if (on) c.sitDown();
             else c.standUp();
+        } else if (!(mob instanceof net.minecraft.world.entity.ambient.Bat)) {
+            if (on) mob.setPose(Shelter.LYING);
+            else if (!Shelter.sleeping(mob)) mob.setPose(net.minecraft.world.entity.Pose.STANDING);
         }
     }
 
@@ -153,6 +156,8 @@ public final class StayPut {
             if (dm.x != 0.0 || dm.z != 0.0) mob.setDeltaMovement(0.0, dm.y, 0.0);
         }
         if (mob.tickCount % 4 != 0) return;
+        if (!(mob instanceof TamableAnimal || mob instanceof Fox || mob instanceof Panda || mob instanceof Camel)
+                && mob.getPose() != Shelter.LYING && !mob.isVehicle()) mob.setPose(Shelter.LYING);
         if (mob instanceof TamableAnimal t) {
             if (!t.isOrderedToSit()) mob.removeAttached(Genetics.SITTING);
         } else if (mob instanceof Fox f) {

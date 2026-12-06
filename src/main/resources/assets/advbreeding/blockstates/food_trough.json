@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "advbreeding:block/food_trough"
+    },
+    "filled=true": {
+      "model": "advbreeding:block/food_trough_filled"
+    }
+  }
+}
