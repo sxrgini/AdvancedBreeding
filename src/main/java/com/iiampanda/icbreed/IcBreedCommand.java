@@ -20,9 +20,24 @@ public final class IcBreedCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("advb")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                .then(Commands.literal("tame").executes(ctx -> tame(ctx.getSource())))
+                .then(Commands.literal("tame")
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> tame(ctx.getSource())))
+                .then(Commands.literal("ownertransfer")
+                        .then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.string())
+                                .then(Commands.argument("current", net.minecraft.commands.arguments.EntityArgument.player())
+                                        .then(Commands.argument("new", net.minecraft.commands.arguments.EntityArgument.player())
+                                                .executes(ctx -> OwnerTransfer.run(ctx.getSource(),
+                                                        com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name"),
+                                                        net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "current"),
+                                                        net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "new"), null))
+                                                .then(Commands.argument("id", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                                        .executes(ctx -> OwnerTransfer.run(ctx.getSource(),
+                                                                com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name"),
+                                                                net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "current"),
+                                                                net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "new"),
+                                                                com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "id"))))))))
                 .then(Commands.literal("xp")
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("add")
                                 .then(Commands.argument("amount", IntegerArgumentType.integer(1, 10_000_000))
                                         .executes(ctx -> addXp(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "amount")))))));

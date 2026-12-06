@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "AbstractHorseMixin",
+    "MenuTypeInvoker",
     "AnimalMixin",
     "ArmadilloMixin",
     "BreedGoalMixin",
@@ -13,6 +14,7 @@
     "LivingEntityMixin",
     "MobAccessor",
     "MobMixin",
+    "SpawnCullMixin",
     "PigMixin",
     "HoglinAiMixin",
     "BatLeashMixin",
