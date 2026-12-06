@@ -25,6 +25,24 @@ public final class ModBlocks {
     public static final Item HAY_CARPET_ITEM = Registry.register(BuiltInRegistries.ITEM, HAY_CARPET_ID,
             new BlockItem(HAY_CARPET, new Item.Properties()));
 
+    private static final ResourceLocation FOOD_TROUGH_ID = ResourceLocation.fromNamespaceAndPath(IcBreed.MOD_ID, "food_trough");
+
+    public static final Block FOOD_TROUGH = Registry.register(BuiltInRegistries.BLOCK, FOOD_TROUGH_ID,
+            new FoodTroughBlock(BlockBehaviour.Properties.of()
+                    .strength(1.5F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()
+                    .ignitedByLava()));
+
+    public static final Item FOOD_TROUGH_ITEM = Registry.register(BuiltInRegistries.ITEM, FOOD_TROUGH_ID,
+            new BlockItem(FOOD_TROUGH, new Item.Properties()));
+
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<FoodTroughBlockEntity> FOOD_TROUGH_BE = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, FOOD_TROUGH_ID,
+            net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(FoodTroughBlockEntity::new, FOOD_TROUGH).build(null));
+
+    public static final net.minecraft.world.inventory.MenuType<TroughMenu> TROUGH_MENU = Registry.register(BuiltInRegistries.MENU, FOOD_TROUGH_ID,
+            com.iiampanda.icbreed.mixin.MenuTypeInvoker.icbreed$create(TroughMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
     private static final ResourceLocation HONEY_CAULDRON_ID = ResourceLocation.fromNamespaceAndPath(IcBreed.MOD_ID, "honey_cauldron");
 
     public static final Block HONEY_CAULDRON = Registry.register(BuiltInRegistries.BLOCK, HONEY_CAULDRON_ID,

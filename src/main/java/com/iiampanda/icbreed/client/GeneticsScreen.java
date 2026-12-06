@@ -443,6 +443,12 @@ public class GeneticsScreen extends Screen {
             tooltip.add(Component.translatable(wild ? "advbreeding.gui.taming_progress" : "advbreeding.gui.growth_progress", growth)
                     .withStyle(ChatFormatting.LIGHT_PURPLE));
         }
+        if (overStatus && !wild && taming != null && com.iiampanda.icbreed.genetics.Ages.isBaby(entity)
+                && genome != null && genome.hasParents()) {
+            tooltip = new ArrayList<>();
+            tooltip.add(Component.translatable("advbreeding.gui.taming_title").withStyle(ChatFormatting.BOLD));
+            tooltip.add(Component.translatable("advbreeding.gui.parents_tamed").withStyle(ChatFormatting.GREEN));
+        }
         if (overStatus && wild) {
             tooltip = new ArrayList<>();
             long now = this.minecraft != null && this.minecraft.level != null ? this.minecraft.level.getGameTime() : 0;
@@ -602,6 +608,7 @@ public class GeneticsScreen extends Screen {
 
     private boolean canBuy(TraitDef d) {
         if (isWild()) return false;
+        if (this.minecraft != null && this.minecraft.player != null && !com.iiampanda.icbreed.traits.StayPut.isOwner((net.minecraft.world.entity.Mob) entity, this.minecraft.player)) return false;
         Traits t = traits();
         if (t.rank(d.id()) >= d.maxRank() || points() < d.cost()) return false;
         return d.missing(t::rank) == null;
