@@ -12,5 +12,7 @@ public final class IcBreedNeoClient {
         NeoClientHooks.init(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent e) -> e.register(com.iiampanda.icbreed.client.OpenGuiKey.KEY));
         new IcBreedClient().onInitializeClient();
+        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() ->
+                com.iiampanda.icbreed.mixin.client.MenuScreensInvoker.icbreed$register(com.iiampanda.icbreed.block.ModBlocks.TROUGH_MENU, com.iiampanda.icbreed.client.TroughScreen::new)));
     }
 }
