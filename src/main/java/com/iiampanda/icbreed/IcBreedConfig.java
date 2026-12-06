@@ -36,6 +36,10 @@ public final class IcBreedConfig {
 
     public int bedRadius = 10;
 
+    public boolean sleepAndShelter = true;
+
+    public double pastureDamageMultiplier = 1.5;
+
     public int penMaxTiles = 256;
 
     public double nameTagLootChance = 0.0001;

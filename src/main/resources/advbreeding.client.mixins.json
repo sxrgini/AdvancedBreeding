@@ -7,7 +7,10 @@
   "client": [
     "HorseModelAccessor",
     "ParrotRendererMixin",
-    "AxolotlRendererMixin"
+    "AxolotlRendererMixin",
+    "LyingRendererMixin",
+    "ModelPartAccessor",
+    "MenuScreensInvoker"
   ],
   "injectors": {
     "defaultRequire": 1
