@@ -39,6 +39,18 @@ public abstract class LivingEntityMixin {
         return amount;
     }
 
+    @ModifyVariable(method = "hurtServer", at = @At("HEAD"), argsOnly = true)
+    private float icbreed$pastureDamage(float amount, ServerLevel level, DamageSource source) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        if (self.level().isClientSide() || !(self instanceof net.minecraft.world.entity.Mob mob)) return amount;
+        return amount * (float) com.iiampanda.icbreed.traits.Pasture.danger(mob, source);
+    }
+
+    @Inject(method = "isPushable", at = @At("RETURN"), cancellable = true)
+    private void icbreed$sleepingNoPush(CallbackInfoReturnable<Boolean> cir) {
+        if (cir.getReturnValueZ() && ((LivingEntity) (Object) this).entityTags().contains(com.iiampanda.icbreed.traits.Shelter.TAG)) cir.setReturnValue(false);
+    }
+
     @ModifyVariable(method = "heal", at = @At("HEAD"), argsOnly = true)
     private float icbreed$scaleHeal(float amount) {
         Effects fx = icbreed$effects();
@@ -140,6 +152,7 @@ public abstract class LivingEntityMixin {
 
     @Inject(method = "aiStep", at = @At("TAIL"))
     private void icbreed$stay(CallbackInfo ci) {
+        if ((Object) this instanceof net.minecraft.world.entity.Mob mm && !mm.level().isClientSide()) com.iiampanda.icbreed.traits.FoodTrough.lookTick(mm);
         if ((Object) this instanceof net.minecraft.world.entity.Mob m && !m.level().isClientSide()
                 && (com.iiampanda.icbreed.platform.Att.has(m, Genetics.SITTING) || m instanceof net.minecraft.world.entity.TamableAnimal)) {
             com.iiampanda.icbreed.traits.StayPut.enforce(m);
