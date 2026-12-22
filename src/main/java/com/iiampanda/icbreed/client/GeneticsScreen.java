@@ -80,6 +80,7 @@ public class GeneticsScreen extends Screen {
 
     @Override
     protected void init() {
+        fitGuiScale();
         left = (this.width - W) / 2;
         top = (this.height - H) / 2;
         nameBox = new EditBox(this.font, left + 8, top + 29, 168, 12, Component.translatable("advbreeding.gui.rename_type"));
@@ -90,6 +91,28 @@ public class GeneticsScreen extends Screen {
         stayButton = Button.builder(stayLabel(), b -> ClientPlayNetworking.send(new com.iiampanda.icbreed.net.StayPutPayload(entity.getId())))
                 .bounds(left + 8, top + 119, 76, 12).build();
         this.addRenderableWidget(stayButton);
+    }
+
+    private boolean guiScaled;
+
+    /** Players on small windows or big GUI scales saw this screen cut off: pick the largest GUI scale that fits it. */
+    private void fitGuiScale() {
+        if (this.minecraft == null) return;
+        var win = this.minecraft.getWindow();
+        int base = win.calculateScale(this.minecraft.options.guiScale().get(), this.minecraft.isEnforceUnicode());
+        int fit = Math.max(1, Math.min(win.getHeight() / (H + 8), win.getWidth() / (W + 36)));
+        int want = Math.min(base, fit);
+        guiScaled = want != base;
+        if ((int) win.getGuiScale() != want) win.setGuiScale(want);
+        this.width = win.getGuiScaledWidth();
+        this.height = win.getGuiScaledHeight();
+    }
+
+    private void restoreGuiScale() {
+        if (!guiScaled || this.minecraft == null) return;
+        var win = this.minecraft.getWindow();
+        win.setGuiScale(win.calculateScale(this.minecraft.options.guiScale().get(), this.minecraft.isEnforceUnicode()));
+        guiScaled = false;
     }
 
     private Button stayButton;
@@ -196,6 +219,7 @@ public class GeneticsScreen extends Screen {
 
     @Override
     public void removed() {
+        restoreGuiScale();
         stopEditing(true);
         super.removed();
     }
