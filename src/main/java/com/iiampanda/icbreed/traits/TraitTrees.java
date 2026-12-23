@@ -172,12 +172,12 @@ public final class TraitTrees {
         if (com.iiampanda.icbreed.compat.Backport.spears()) {
             build("horse", Items.SADDLE,
                     n("unseat", 1, "tough_as_leather", 2, 2, com.iiampanda.icbreed.compat.Backport.spearIcon(), m(Stat.UNSEAT, 0.25)),
-                    n2("saddle_bags", 1, "unseat", "mount_jump", 3, 2, Items.BARREL),
-                    n3("shulker_bags", 1, "saddle_bags", 2, 4, 2, Items.SHULKER_BOX));
+                    n("saddle_bags", 1, "unseat", 3, 2, Items.BARREL),
+                    new TraitDef("shulker_bags", 1, "saddle_bags", "mount_speed", 4, 2, Items.SHULKER_BOX, List.of(), 2));
         } else {
             build("horse", Items.SADDLE,
                     n("saddle_bags", 1, "mount_jump", 3, 2, Items.BARREL),
-                    n3("shulker_bags", 1, "saddle_bags", 2, 4, 2, Items.SHULKER_BOX));
+                    new TraitDef("shulker_bags", 1, "saddle_bags", "mount_speed", 4, 2, Items.SHULKER_BOX, List.of(), 2));
         }
 
         build("chicken", Items.FEATHER,

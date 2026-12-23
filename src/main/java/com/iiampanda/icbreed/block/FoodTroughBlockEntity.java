@@ -79,7 +79,7 @@ public class FoodTroughBlockEntity extends BlockEntity implements Container {
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return com.iiampanda.icbreed.traits.FoodTrough.isFoodItem(stack);
+        return com.iiampanda.icbreed.traits.FoodTrough.isFoodItem(stack, getLevel());
     }
 
     @Override

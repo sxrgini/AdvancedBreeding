@@ -1,0 +1,6 @@
+{
+  "name": "Bloodlines",
+  "description": "Special lines that grant bonuses and penalties as an animal levels up.",
+  "icon": "minecraft:potion{Potion:\"minecraft:healing\"}",
+  "sortnum": 4
+}

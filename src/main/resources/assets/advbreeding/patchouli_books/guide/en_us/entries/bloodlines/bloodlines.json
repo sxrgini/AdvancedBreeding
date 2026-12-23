@@ -1,0 +1,61 @@
+{
+  "name": "Bloodlines",
+  "category": "advbreeding:bloodlines",
+  "icon": "minecraft:potion{Potion:\"minecraft:healing\"}",
+  "sortnum": 11,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Bloodlines are special traits that grant new stats as mobs level up."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(bold)Wild$() - 40.82% Chance$(br2)$(li2)+5% Food Consumption$(br)$(li2)+1% chance to cause Poison on Hit with Attacks (Every 5 Levels)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(bold)Brave$() - 6.80%$(br2)$(li2)-10% Jump Height$(br)$(li2)+1% Melee Damage (Every 2 Levels)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(bold)Careful$() - 6.80%$(br2)$(li2)-10% Movement Speed$(br)$(li2)+0.05% Melee Damage (Every 2 Levels)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(bold)Timid$() - 6.80%$(br2)$(li2)-10% Melee Damage$(br)$(li2)+1% Movement Speed (Every 1 Level)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(bold)Bold$() - 6.80%$(br2)$(li2)-10 Physical Resistance$(br)$(li2)+0.5% Jump Height (Every 2 Levels)$(br)$(li2)-1% Saturation Rate (Every 2 Levels)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(bold)Hardy$() - 6.80%$(br2)$(li2)+10% Food Consumption$(br)$(li2)+1% Maximum Health (Every 2 Levels)$(br)$(li2)-1% Saturation Rate (Every 2 Levels)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(bold)Stout$() - 6.80%$(br2)$(li2)+10% Perceived Threat$(br)$(li2)+1% Physical Resistance (Every 2 Levels)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(bold)Ambitious$() - 6.80%$(br2)$(li2)+50% Experience Gained"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(bold)Resolute$() - 3.40%$(br2)$(li2)-10% Maximum Health$(br)$(li2)-1% Saturation Rate (Every 2 Levels)$(br)$(li2)+1% Fertilization Recovery (Every 1 Level)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(bold)Unstable$() - 3.40%$(br2)$(li2)-50% Fertilization Recovery Speed$(br)$(li2)+1% Genotype Mutation Chance (Every 2 Levels)$(br)$(li2)+1% Phenotype Mutation Chance (Every 2 Levels)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(bold)Savage$() - 3.40%$(br2)$(li2)-50% Health Regeneration$(br)$(li2)1% chance to Leech Health on Hit with Attacks (Every 1 Level)"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(bold)Alpha$() - 1.36%$(br2)$(li2)+20% Size Increase$(br)$(li2)+1% Melee Damage (Every 1 Level)$(br)$(li2)+1% Maximum Health (Every 1 Level)"
+    }
+  ]
+}
