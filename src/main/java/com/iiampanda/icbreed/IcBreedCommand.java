@@ -3,7 +3,7 @@ package com.iiampanda.icbreed;
 import com.iiampanda.icbreed.genetics.Ages;
 import com.iiampanda.icbreed.genetics.Genetics;
 import com.iiampanda.icbreed.genetics.Genome;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -21,26 +21,26 @@ public final class IcBreedCommand {
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("advb")
                 .then(Commands.literal("tame")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> tame(ctx.getSource())))
+                        .requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS)).executes(ctx -> tame(ctx.getSource())))
                 .then(Commands.literal("ownertransfer")
-                        .then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.string())
+                        .then(Commands.argument("name", net.minecraft.commands.arguments.StringArgument.string())
                                 .then(Commands.argument("current", net.minecraft.commands.arguments.EntityArgument.player())
                                         .then(Commands.argument("new", net.minecraft.commands.arguments.EntityArgument.player())
                                                 .executes(ctx -> OwnerTransfer.run(ctx.getSource(),
-                                                        com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name"),
+                                                        net.minecraft.commands.arguments.StringArgument.getString(ctx, "name"),
                                                         net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "current"),
                                                         net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "new"), null))
-                                                .then(Commands.argument("id", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                                .then(Commands.argument("id", net.minecraft.commands.arguments.StringArgument.word())
                                                         .executes(ctx -> OwnerTransfer.run(ctx.getSource(),
-                                                                com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "name"),
+                                                                net.minecraft.commands.arguments.StringArgument.getString(ctx, "name"),
                                                                 net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "current"),
                                                                 net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx, "new"),
-                                                                com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "id"))))))))
+                                                                net.minecraft.commands.arguments.StringArgument.getString(ctx, "id"))))))))
                 .then(Commands.literal("xp")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("add")
-                                .then(Commands.argument("amount", IntegerArgumentType.integer(1, 10_000_000))
-                                        .executes(ctx -> addXp(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "amount")))))));
+                                .then(Commands.argument("amount", IntegerArgument.integer(1, 10_000_000))
+                                        .executes(ctx -> addXp(ctx.getSource(), IntegerArgument.getInteger(ctx, "amount")))))));
     }
 
     private static int addXp(CommandSourceStack src, int amount) {

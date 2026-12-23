@@ -45,6 +45,10 @@ public class IcBreed implements ModInitializer {
         IcBreedConfig.load();
         Genetics.init();
         ModBlocks.init();
+        net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
+            entries.accept(com.iiampanda.icbreed.block.ModBlocks.FOOD_TROUGH_ITEM);
+            entries.accept(com.iiampanda.icbreed.block.ModBlocks.HAY_CARPET_ITEM);
+        });
         if (IcBreedConfig.get().jungleFrogSpawnWeight > 0) {
             net.fabricmc.fabric.api.biome.v1.BiomeModifications.addSpawn(
                     net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_JUNGLE),
@@ -234,7 +238,7 @@ public class IcBreed implements ModInitializer {
                                     ModBlocks.HAY_CARPET.defaultBlockState(), 3);
                         }
                     }
-                    level.playSound(null, pos, net.minecraft.sounds.SoundEvents.GRASS_PLACE,
+                    level.playSound(null, pos, net.minecraft.sounds.SoundEvents.GRASS.placeSound().map(net.minecraft.core.Holder::value).orElse(net.minecraft.sounds.SoundEvents.COMPOSTER_FILL),
                             net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 0.9F);
                     return InteractionResult.SUCCESS;
                 }

@@ -1,0 +1,13 @@
+{
+  "name": "Traits",
+  "category": "advbreeding:traits",
+  "icon": "minecraft:oak_sapling",
+  "sortnum": 12,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Traits are upgrades you can give to your tamed mobs. Most mobs have the same Base Traits, but then also have other Traits that only apply to that specific mob."
+    }
+  ]
+}
