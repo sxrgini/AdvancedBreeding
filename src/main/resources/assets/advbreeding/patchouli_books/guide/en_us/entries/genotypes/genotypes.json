@@ -1,0 +1,17 @@
+{
+  "name": "Genotypes",
+  "category": "advbreeding:genotypes",
+  "icon": "minecraft:spawner",
+  "sortnum": 9,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(thing)Genotypes$() are the mob's stats. Any stat above level 3 is a $(thing)positive$() stat. Any stat below level 3 becomes a $(thing)negative$() stat. When breeding there is a 50% chance to inherit Mom's stats and a 50% chance to inherit Dad's stats, but there is also a 25% chance to mutate and gain better stats than both parents."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(bold)Vigor$() - Max Health +5%$(br2)$(li)$(bold)Fitness$() - Jump Strength +5%$(br2)$(li)$(bold)Physique$() - Strength Aura +8%$(br2)$(li)$(bold)Reflex$() - Movement Speed +4%$(br2)$(li)$(bold)Toughness$() - Physical Damage Taken -4%$(br2)$(li)$(bold)Adaptation$() - Fire and Freeze Damage Taken -6%$(br2)$(li)$(bold)Instinct$() - Baby Growth, Egg Laying, and Wool Growth Speed +8%"
+    }
+  ]
+}

@@ -39,10 +39,22 @@ public final class LyingPose {
         return hi - lo;
     }
 
+    private static float minY(ModelPart p) {
+        float lo = 1.0E9f;
+        for (ModelPart.Cube c : cubes(p)) lo = Math.min(lo, c.minY);
+        return lo == 1.0E9f ? 0.0f : lo;
+    }
+
     private static float volume(ModelPart p) {
         float v = 0;
         for (ModelPart.Cube c : cubes(p)) v += (c.maxX - c.minX) * (c.maxY - c.minY) * (c.maxZ - c.minZ);
         return v;
+    }
+
+
+    /** Models that have their own sitting/curled-up animation; the generic fold would only make them clip. */
+    public static boolean nativePose(String entityPath) {
+        return entityPath.equals("armadillo") || entityPath.equals("camel") || entityPath.equals("camel_husk");
     }
 
     public static void apply(ModelPart root, float age) {
@@ -59,6 +71,8 @@ public final class LyingPose {
         float leg = 0;
         for (ModelPart p : flat) {
             float h = height(p);
+            // Layer models (wool, armor) often have shorter legs than the body they sit on: measure to the ground instead.
+            if (bottom(p) < 23.0f) h = Math.max(h, 24.0f - (p.y + minY(p)));
             if (bottom(p) >= lowest - 0.6f && h >= 1.0f) {
                 legs.add(p);
                 leg = Math.max(leg, h);

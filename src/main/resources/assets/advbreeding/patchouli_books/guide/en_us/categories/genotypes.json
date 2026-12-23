@@ -1,0 +1,6 @@
+{
+  "name": "Genotypes",
+  "description": "Seven stats that every animal is born with and that pass to its young.",
+  "icon": "minecraft:spawner",
+  "sortnum": 2
+}

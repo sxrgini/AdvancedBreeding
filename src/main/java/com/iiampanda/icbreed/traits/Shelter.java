@@ -20,6 +20,8 @@ import net.minecraft.world.entity.animal.Animal;
 public final class Shelter {
     /** Marker pose the client renders as lying down (no animal uses it naturally). */
     public static final Pose LYING = Pose.SPIN_ATTACK;
+    /** Marks a really sleeping animal (shown with closed eyes); folds like LYING. */
+    public static final Pose SLEEP = Pose.DIGGING;
     public static final String TAG = "advbreeding_sleeping";
     private static final Map<UUID, BlockPos> TARGETS = new HashMap<>();
 
@@ -42,7 +44,7 @@ public final class Shelter {
     }
 
     private static boolean disturbed(ServerLevel level, Mob m) {
-        if (busy(m) || Starvation.hungry(m)) return true;
+        if (busy(m) || Starvation.hungryBase(m)) return true;
         for (ServerPlayer p : level.players()) {
             if (p.isSpectator() || p.isShiftKeyDown()) continue;
             if (p.distanceToSqr(m) < 3.5 * 3.5) return true;
@@ -143,7 +145,7 @@ public final class Shelter {
         m.getNavigation().stop();
         m.setNoAi(true);
         m.setPos(bed.getX() + 1.0, bed.getY() + 0.0625, bed.getZ() + 1.0);
-        m.setPose(LYING);
+        m.setPose(SLEEP);
     }
 
     /** Called once per second for every supported animal. */
@@ -160,7 +162,7 @@ public final class Shelter {
         boolean night = night(level);
         boolean rain = level.isRaining();
         if (asleep) {
-            if (m.getPose() != LYING) m.setPose(LYING);
+            if (m.getPose() != SLEEP) m.setPose(SLEEP);
             if (!night || disturbed(level, m)) wake(m);
             return;
         }
@@ -168,7 +170,7 @@ public final class Shelter {
             TARGETS.remove(m.getUUID());
             return;
         }
-        if (busy(m) || Starvation.hungry(m)) return;
+        if (busy(m) || Starvation.hungryBase(m)) return;
         Pasture.Region r = Pasture.regionAt(level, m.blockPosition());
         if (night) {
             BlockPos bed = findBed(level, m, r);

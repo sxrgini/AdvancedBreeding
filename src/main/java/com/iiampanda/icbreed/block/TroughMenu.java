@@ -25,7 +25,7 @@ public class TroughMenu extends AbstractContainerMenu {
             this.addSlot(new Slot(trough, i, 8 + i * 18, 18) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
-                    return FoodTrough.isFoodItem(stack);
+                    return FoodTrough.isFoodItem(stack, inv.player.level());
                 }
             });
         }
@@ -44,7 +44,7 @@ public class TroughMenu extends AbstractContainerMenu {
         result = stack.copy();
         if (index < 6) {
             if (!this.moveItemStackTo(stack, 6, 42, true)) return ItemStack.EMPTY;
-        } else if (FoodTrough.isFoodItem(stack)) {
+        } else if (FoodTrough.isFoodItem(stack, player.level())) {
             if (!this.moveItemStackTo(stack, 0, 6, false)) return ItemStack.EMPTY;
         } else {
             return ItemStack.EMPTY;
