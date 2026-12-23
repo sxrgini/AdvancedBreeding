@@ -45,6 +45,10 @@ public class IcBreed implements ModInitializer {
         IcBreedConfig.load();
         Genetics.init();
         ModBlocks.init();
+        net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
+            entries.accept(com.iiampanda.icbreed.block.ModBlocks.FOOD_TROUGH_ITEM);
+            entries.accept(com.iiampanda.icbreed.block.ModBlocks.HAY_CARPET_ITEM);
+        });
         if (IcBreedConfig.get().jungleFrogSpawnWeight > 0) {
             net.fabricmc.fabric.api.biome.v1.BiomeModifications.addSpawn(
                     net.fabricmc.fabric.api.biome.v1.BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_JUNGLE),

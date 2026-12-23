@@ -9,6 +9,7 @@
     "AxolotlRenderStateMixin",
     "AxolotlRendererMixin",
     "ModelLyingMixin",
+    "MushroomLyingMixin",
     "ModelPartAccessor",
     "MenuScreensInvoker"
   ],

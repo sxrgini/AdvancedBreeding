@@ -1,0 +1,57 @@
+{
+  "name": "New Blocks",
+  "category": "advbreeding:new_blocks",
+  "icon": "minecraft:hay_block",
+  "sortnum": 7,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:multiblock",
+      "name": "Hay Bed",
+      "enable_visualize": true,
+      "multiblock": {
+        "pattern": [
+          [
+            "HH",
+            "H0"
+          ]
+        ],
+        "mapping": {
+          "H": "minecraft:hay_block",
+          "0": "minecraft:hay_block"
+        }
+      },
+      "text": "$(li)There is a new multiblock structure. All you do is place 4 Hay Bales, then crouch and right click to turn it into a Hay Bed."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "advbreeding:food_trough",
+      "title": "Food Trough",
+      "text": "$(li)All tames must be fed within 1 hour or they begin taking damage. They do not fully die, they stop taking damage at half a heart.$(li)The Food Trough can be placed inside an enclosure to passively feed your tames.$(li)Hunger drain scales with difficulty:$(li2)Peaceful: 50% slower$(li2)Easy: default$(li2)Normal: 50% increased$(li2)Hard: 100% increased"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Honey Cauldron",
+      "enable_visualize": true,
+      "multiblock": {
+        "pattern": [
+          [
+            "B"
+          ],
+          [
+            "D"
+          ],
+          [
+            "0"
+          ]
+        ],
+        "mapping": {
+          "B": "minecraft:beehive",
+          "D": "minecraft:dripstone_block",
+          "0": "minecraft:cauldron"
+        }
+      },
+      "text": "$(li)The Honey Cauldron can be made to have your bees passively create Honey Blocks!"
+    }
+  ]
+}
