@@ -1,0 +1,21 @@
+{
+  "name": "Introduction",
+  "category": "advbreeding:intro",
+  "icon": "minecraft:book",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)This mod expands upon breeding by adding stats and traits to all breedable mobs, based on the survival game Icarus. Make your farms actually useful!$(br2)$(li)All mobs now have Male and Female counterparts. Females can only be bred with Males to produce children.$(br2)$(li)Females have a 10 minute pregnancy timer and no longer give birth instantly.$(br2)$(li)Crouch and right click a mob to open the Advanced Breeding GUI. It shows Genotype, Phenotype (if it applies), Parents (if it is a baby you bred), Bloodline, Pregnancy Timer and Follow Commands."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Breedable mobs have had their spawning reworked. You cannot tame adult wild mobs. Instead, take their children and tame them. Babies have a 50% chance to spawn with an adult mob in the wild.$(br2)$(li)To tame a baby mob you must:$(br)$(2br)$(li2)Kill the parent of the baby$(li2)Attach it to a lead (only to begin taming)$(li2)Place a $(l:advbreeding:new_blocks/new_blocks)Hay Bed$() within 10 blocks$(li2)Feed the mob$(li2)Place it within a fenced area"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)AI and pathing for tames also recognize enclosures!$(br)$(li2)$(thing)Pen$(): a fenced-in area$(li2)$(thing)Barn$(): an enclosure that is roofed$(li2)$(thing)Open Pasture$(): anything that is not properly closed off$(br2)$(bold)Keep note:$() tames in an open pasture take increased damage from mobs, unless they are following the player. Then they are considered $(thing)Protected$()."
+    }
+  ]
+}

@@ -45,6 +45,10 @@ public class IcBreed implements ModInitializer {
         IcBreedConfig.load();
         Genetics.init();
         ModBlocks.init();
+        net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.modifyEntriesEvent(net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
+            entries.accept(com.iiampanda.icbreed.block.ModBlocks.FOOD_TROUGH_ITEM);
+            entries.accept(com.iiampanda.icbreed.block.ModBlocks.HAY_CARPET_ITEM);
+        });
         for (String v : new String[] {"blue_poison_dart", "bumblebee_poison_dart", "strawberry_poison_dart"}) {
             net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.FROG_VARIANT,
                     net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, v),
