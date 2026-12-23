@@ -1,0 +1,13 @@
+{
+  "name": "Phenotypes",
+  "category": "advbreeding:phenotypes",
+  "icon": "minecraft:white_wool",
+  "sortnum": 10,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Phenotype shows the variant of the animal (Warm, Temperate, Colors, etc.)$(br2)$(li)Phenotypes can also $(thing)mutate$(), resulting in a baby that is a different color from both parents. $(thing)90% chance$() to take on a parent's color, $(thing)10% chance$() to mutate."
+    }
+  ]
+}
