@@ -21,4 +21,13 @@ public abstract class ArmadilloMixin {
         int extra = (int) Math.min(3, fx.productionRank);
         for (int i = 0; i < extra; i++) self.spawnAtLocation(Items.ARMADILLO_SCUTE);
     }
+
+    /** Resting armadillos curl up into their shell (client only, so the server's behaviour is untouched). */
+    @Inject(method = "shouldHideInShell", at = @At("HEAD"), cancellable = true)
+    private void icbreed$curlUp(CallbackInfoReturnable<Boolean> cir) {
+        Armadillo self = (Armadillo) (Object) this;
+        if (self.level().isClientSide() && (self.getPose() == com.iiampanda.icbreed.traits.Shelter.LYING || self.getPose() == com.iiampanda.icbreed.traits.Shelter.SLEEP)) {
+            cir.setReturnValue(true);
+        }
+    }
 }

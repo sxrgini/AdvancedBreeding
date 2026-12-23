@@ -1,0 +1,9 @@
+{
+  "name": "Advanced Breeding Guide",
+  "landing_text": "Everything you need to know about genetics, taming and raising better animals.",
+  "subtitle": "A Field Guide",
+  "use_resource_pack": true,
+  "creative_tab": "minecraft:tools_and_utilities",
+  "text_overflow_mode": "resize",
+  "show_progress": false
+}

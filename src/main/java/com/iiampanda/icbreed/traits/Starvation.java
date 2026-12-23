@@ -49,7 +49,26 @@ public final class Starvation {
     private static long threshold(Mob m) {
         Effects fx = Genetics.effects(m);
         double stretch = fx == null ? 1.0 : fx.hungerStretch();
-        return Math.max(20L, Math.round(IcBreedConfig.get().starveSeconds * 20L * stretch));
+        return Math.max(20L, Math.round(IcBreedConfig.get().starveSeconds * 20L * stretch / difficultyRate(m)));
+    }
+
+    /** How fast hunger drains: Peaceful 50% slower, Easy unchanged, Normal 50% faster, Hard 100% faster. */
+    private static double difficultyRate(Mob m) {
+        net.minecraft.world.Difficulty d = m.level().getDifficulty();
+        if (d == net.minecraft.world.Difficulty.PEACEFUL) return 0.5;
+        if (d == net.minecraft.world.Difficulty.NORMAL) return 1.5;
+        if (d == net.minecraft.world.Difficulty.HARD) return 2.0;
+        return 1.0;
+    }
+
+    /** Hunger at the normal (Easy) rate, so difficulty does not change when animals bed down. */
+    public static boolean hungryBase(Mob m) {
+        Long last = com.iiampanda.icbreed.platform.Att.get(m, Genetics.LAST_FED);
+        if (last == null) return false;
+        Effects fx = Genetics.effects(m);
+        double stretch = fx == null ? 1.0 : fx.hungerStretch();
+        long base = Math.max(20L, Math.round(IcBreedConfig.get().starveSeconds * 20L * stretch));
+        return m.level().getGameTime() - last >= base / 2;
     }
 
     public static boolean hungry(Mob m) {

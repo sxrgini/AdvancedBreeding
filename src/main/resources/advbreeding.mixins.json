@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AbstractHorseMixin",
+    "CamelMixin",
     "MenuTypeInvoker",
     "FrogSpawnMixin",
     "AnimalMixin",

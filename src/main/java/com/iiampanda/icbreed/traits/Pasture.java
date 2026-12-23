@@ -120,6 +120,7 @@ public final class Pasture {
         if (!(m.level() instanceof ServerLevel level) || !(source.getEntity() instanceof net.minecraft.world.entity.monster.Monster)) return 1.0;
         double mult = IcBreedConfig.get().pastureDamageMultiplier;
         if (mult == 1.0 || !com.iiampanda.icbreed.genetics.Genetics.supports(m) || !com.iiampanda.icbreed.genetics.Genetics.isTamed(m)) return 1.0;
+        if (StayPut.mode(m) == StayPut.Mode.FOLLOW) return 1.0; // following its owner counts as protected
         return regionAt(level, m.blockPosition()).enclosed() ? 1.0 : mult;
     }
 

@@ -58,7 +58,7 @@ public final class LyingPose {
         }
     }
 
-    private static List<ModelPart> topLevel(Object model) {
+    static List<ModelPart> topLevel(Object model) {
         List<ModelPart> all = new ArrayList<>();
         for (Class<?> c = model.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
             List<Field> fs = FIELDS.computeIfAbsent(c, k -> {
@@ -96,6 +96,12 @@ public final class LyingPose {
         if (UNDO.isEmpty()) return;
         for (Runnable r : UNDO) r.run();
         UNDO.clear();
+    }
+
+
+    /** Models that have their own sitting/curled-up animation; the generic fold would only make them clip. */
+    public static boolean nativePose(String entityPath) {
+        return entityPath.equals("armadillo") || entityPath.equals("camel") || entityPath.equals("camel_husk");
     }
 
     public static void apply(Object model, PoseStack poseStack, float age) {

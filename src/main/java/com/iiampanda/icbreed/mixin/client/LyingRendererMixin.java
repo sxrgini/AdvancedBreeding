@@ -22,7 +22,12 @@ public abstract class LyingRendererMixin {
     @Inject(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/EntityModel;setupAnim(Lnet/minecraft/world/entity/Entity;FFFFF)V", shift = At.Shift.AFTER))
     private void icbreed$lyingApply(LivingEntity entity, float yaw, float partial, PoseStack poseStack, MultiBufferSource buffer, int light, CallbackInfo ci) {
-        if (entity.getPose() == Shelter.LYING && !entity.isPassenger()) LyingPose.apply(this.model, poseStack, entity.tickCount + partial);
+        boolean lying = (entity.getPose() == Shelter.LYING || entity.getPose() == Shelter.SLEEP) && !entity.isPassenger();
+        boolean sleeping = entity.getPose() == Shelter.SLEEP && !entity.isPassenger();
+        if (lying && !LyingPose.nativePose(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath())) {
+            LyingPose.apply(this.model, poseStack, entity.tickCount + partial);
+        }
+        com.iiampanda.icbreed.client.EyesClosed.update(this.model, entity, sleeping);
     }
 
     @Inject(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",

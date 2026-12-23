@@ -1,0 +1,6 @@
+{
+  "name": "New Blocks",
+  "description": "The Hay Carpet, Hay Bed, Food Trough and Honey Cauldron.",
+  "icon": "minecraft:hay_block",
+  "sortnum": 1
+}

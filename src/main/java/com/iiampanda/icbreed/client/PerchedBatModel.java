@@ -18,7 +18,7 @@ public class PerchedBatModel {
     public PerchedBatModel(ModelPart root) {
         this.root = root;
         this.body = root.getChild("body");
-        this.head = body.getChild("head");
+        this.head = root.getChild("head");
         this.rightWing = body.getChild("right_wing");
         this.leftWing = body.getChild("left_wing");
         this.rightTip = rightWing.getChild("right_wing_tip");

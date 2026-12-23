@@ -16,6 +16,12 @@ public final class IcBreedNeo {
         AttachmentRegistry.bind(modBus);
         modBus.addListener(Net::onRegister);
         modBus.addListener(IcBreedNeo::onRegister);
+        modBus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent e) -> {
+            if (e.getTabKey() == net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+                e.accept(com.iiampanda.icbreed.block.ModBlocks.FOOD_TROUGH_ITEM);
+                e.accept(com.iiampanda.icbreed.block.ModBlocks.HAY_CARPET_ITEM);
+            }
+        });
     }
 
     private static void onRegister(RegisterEvent event) {
