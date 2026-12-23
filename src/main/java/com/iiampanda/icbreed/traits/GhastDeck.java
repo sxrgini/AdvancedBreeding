@@ -384,7 +384,7 @@ public final class GhastDeck {
         Vec3 pos = g.position();
         if (!FIX.containsKey(g.getUUID())) {
             Vec3 o = Vec3.atLowerCornerOf(a).subtract(DOCK.getOrDefault(g.getUUID(), pos));
-            FIX.put(g.getUUID(), new Vec3(Mth.clamp(o.x, -0.5, 0.5), Mth.clamp(o.y, -0.5, 0.5), Mth.clamp(o.z, -0.5, 0.5)));
+            FIX.put(g.getUUID(), new Vec3(Math.clamp(o.x, -0.5, 0.5), Math.clamp(o.y, -0.5, 0.5), Math.clamp(o.z, -0.5, 0.5)));
         }
         for (Entry e : entries) {
             BlockPos o = BlockPos.of(e.off());

@@ -24,6 +24,39 @@ public final class FoodTrough {
     private FoodTrough() {
     }
 
+    private static volatile java.util.List<net.minecraft.world.entity.animal.Animal> PROTOS;
+    private static final Map<net.minecraft.world.item.Item, Boolean> ANIMAL_FOOD = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private static java.util.List<net.minecraft.world.entity.animal.Animal> protos(net.minecraft.world.level.Level level) {
+        java.util.List<net.minecraft.world.entity.animal.Animal> l = PROTOS;
+        if (l != null) return l;
+        l = new java.util.ArrayList<>();
+        for (net.minecraft.world.entity.EntityType<?> type : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE) {
+            try {
+                if (type.create(level, net.minecraft.world.entity.EntitySpawnReason.LOAD) instanceof net.minecraft.world.entity.animal.Animal a) l.add(a);
+            } catch (Throwable ignored) {
+            }
+        }
+        PROTOS = l;
+        return l;
+    }
+
+    /** Anything any animal eats or breeds with may go into the trough. */
+    public static boolean isFoodItem(ItemStack stack, net.minecraft.world.level.Level level) {
+        if (isFoodItem(stack)) return true;
+        if (stack.isEmpty() || level == null) return false;
+        return ANIMAL_FOOD.computeIfAbsent(stack.getItem(), it -> {
+            ItemStack test = new ItemStack(it);
+            for (net.minecraft.world.entity.animal.Animal a : protos(level)) {
+                try {
+                    if (a.isFood(test)) return true;
+                } catch (Throwable ignored) {
+                }
+            }
+            return false;
+        });
+    }
+
     public static boolean isFoodItem(ItemStack stack) {
         if (stack.isEmpty()) return false;
         if (stack.has(net.minecraft.core.component.DataComponents.FOOD) || stack.is(ItemTags.FISHES)) return true;

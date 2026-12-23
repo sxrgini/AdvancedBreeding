@@ -32,10 +32,12 @@ public class BagsLayer extends RenderLayer<HorseRenderState, HorseModel> {
         if (state.isBaby || style == null || style < 0) return;
         var root = getParentModel().root();
         if (!root.hasChild("body")) return;
+        float drop = root.y - root.getInitialPose().y();
         items.updateForTopItem(barrel, com.iiampanda.icbreed.traits.SaddleBags.itemFor(style), ItemDisplayContext.NONE, null, null, 0);
         if (barrel.isEmpty()) return;
         for (int side = -1; side <= 1; side += 2) {
             pose.pushPose();
+            pose.translate(0.0F, drop / 16.0F, 0.0F);
             root.getChild("body").translateAndRotate(pose);
 
             pose.translate(side * (style == 0 ? 3.6F : 4.0F) / 16.0F, -5.0F / 16.0F, 0.0F);

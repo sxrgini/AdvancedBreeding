@@ -9,8 +9,9 @@
     "AxolotlRenderStateMixin",
     "AxolotlRendererMixin",
     "ModelLyingMixin",
+    "MushroomLyingMixin",
     "ModelPartAccessor",
-    "MenuScreensInvoker"
+    "MenuScreensMixin"
   ],
   "injectors": {
     "defaultRequire": 1

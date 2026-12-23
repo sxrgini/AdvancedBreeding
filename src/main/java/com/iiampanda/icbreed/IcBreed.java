@@ -225,7 +225,7 @@ public class IcBreed {
                                     ModBlocks.HAY_CARPET.defaultBlockState(), 3);
                         }
                     }
-                    level.playSound(null, pos, net.minecraft.sounds.SoundEvents.GRASS_PLACE,
+                    level.playSound(null, pos, net.minecraft.sounds.SoundEvents.GRASS.placeSound().map(net.minecraft.core.Holder::value).orElse(net.minecraft.sounds.SoundEvents.COMPOSTER_FILL),
                             net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 0.9F);
                     return InteractionResult.SUCCESS;
                 }

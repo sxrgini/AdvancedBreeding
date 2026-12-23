@@ -10,7 +10,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CarpetBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public final class ModBlocks {
@@ -20,7 +20,7 @@ public final class ModBlocks {
             new CarpetBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, HAY_CARPET_ID))
                     .strength(0.1F)
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .ignitedByLava()));
 
     public static final Item HAY_CARPET_ITEM = Registry.register(BuiltInRegistries.ITEM, HAY_CARPET_ID,
@@ -34,7 +34,7 @@ public final class ModBlocks {
             new FoodTroughBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, FOOD_TROUGH_ID))
                     .strength(1.5F)
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .noOcclusion()
                     .ignitedByLava()));
 

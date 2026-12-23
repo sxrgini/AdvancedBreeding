@@ -19,6 +19,12 @@ public final class IcBreedNeo {
         AttachmentRegistry.bind(modBus);
         modBus.addListener(Net::onRegister);
         modBus.addListener(IcBreedNeo::onRegister);
+        modBus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent e) -> {
+            if (e.getTabKey() == net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+                e.accept(com.iiampanda.icbreed.block.ModBlocks.FOOD_TROUGH_ITEM);
+                e.accept(com.iiampanda.icbreed.block.ModBlocks.HAY_CARPET_ITEM);
+            }
+        });
         DeferredRegister<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.loot.IGlobalLootModifier>> glm =
                 DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, IcBreed.MOD_ID);
         glm.register("drops", () -> DropsModifier.CODEC);

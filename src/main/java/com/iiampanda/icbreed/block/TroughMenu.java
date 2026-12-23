@@ -22,17 +22,17 @@ public class TroughMenu extends AbstractContainerMenu {
         super(ModBlocks.TROUGH_MENU, id);
         this.trough = trough;
         for (int i = 0; i < 6; i++) {
-            this.addSlot(new Slot(trough, i, 8 + i * 18, 18) {
+            this.addSlot(new Slot(trough, i, 8 + i * 18, 18, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
-                    return FoodTrough.isFoodItem(stack);
+                    return FoodTrough.isFoodItem(stack, inv.player.level());
                 }
             });
         }
         for (int r = 0; r < 3; r++) {
-            for (int c = 0; c < 9; c++) this.addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 49 + r * 18));
+            for (int c = 0; c < 9; c++) this.addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 49 + r * 18, Slot.Section.INVENTORY));
         }
-        for (int c = 0; c < 9; c++) this.addSlot(new Slot(inv, c, 8 + c * 18, 107));
+        for (int c = 0; c < 9; c++) this.addSlot(new Slot(inv, c, 8 + c * 18, 107, Slot.Section.HOTBAR));
     }
 
     @Override
@@ -44,7 +44,7 @@ public class TroughMenu extends AbstractContainerMenu {
         result = stack.copy();
         if (index < 6) {
             if (!this.moveItemStackTo(stack, 6, 42, true)) return ItemStack.EMPTY;
-        } else if (FoodTrough.isFoodItem(stack)) {
+        } else if (FoodTrough.isFoodItem(stack, player.level())) {
             if (!this.moveItemStackTo(stack, 0, 6, false)) return ItemStack.EMPTY;
         } else {
             return ItemStack.EMPTY;

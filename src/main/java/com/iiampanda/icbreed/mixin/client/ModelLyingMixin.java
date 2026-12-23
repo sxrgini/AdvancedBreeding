@@ -14,8 +14,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ModelLyingMixin {
     @Inject(method = "setupAnim(Ljava/lang/Object;)V", at = @At("TAIL"))
     private void icbreed$lying(Object state, CallbackInfo ci) {
-        if (state instanceof LivingEntityRenderState s && s.pose == Shelter.LYING && !s.isUpsideDown) {
-            LyingPose.apply(((Model<?>) (Object) this).root(), s.ageInTicks);
+        if (state instanceof LivingEntityRenderState s) {
+            boolean sleeping = s.pose == Shelter.SLEEP && !s.isUpsideDown;
+            boolean lying = (s.pose == Shelter.LYING || s.pose == Shelter.SLEEP) && !s.isUpsideDown;
+            if (lying && s.entityType != null && !LyingPose.nativePose(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(s.entityType).getPath())) {
+                LyingPose.apply(((Model<?>) (Object) this).root(), s.ageInTicks);
+            }
+            com.iiampanda.icbreed.client.EyesClosed.update(((Model<?>) (Object) this).root(), s, sleeping);
         }
     }
 }

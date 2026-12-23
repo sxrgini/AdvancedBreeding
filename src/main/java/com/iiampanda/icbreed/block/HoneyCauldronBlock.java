@@ -32,7 +32,7 @@ public class HoneyCauldronBlock extends Block {
             level.setBlock(pos, Blocks.CAULDRON.defaultBlockState(), 3);
             ItemStack stack = new ItemStack(Items.HONEY_BLOCK);
             if (!player.getInventory().add(stack)) player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
-            level.playSound(null, pos, SoundEvents.HONEY_BLOCK_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, SoundEvents.HONEY_BLOCK.breakSound().map(net.minecraft.core.Holder::value).orElse(SoundEvents.COMPOSTER_FILL), SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return InteractionResult.SUCCESS;
     }

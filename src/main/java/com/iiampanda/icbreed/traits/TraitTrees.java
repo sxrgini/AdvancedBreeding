@@ -172,8 +172,8 @@ public final class TraitTrees {
 
         build("horse", Items.SADDLE,
                 n("unseat", 1, "tough_as_leather", 2, 2, Items.IRON_SPEAR, m(Stat.UNSEAT, 0.25)),
-                n2("saddle_bags", 1, "unseat", "mount_jump", 3, 2, Items.BARREL),
-                n3("shulker_bags", 1, "saddle_bags", 2, 4, 2, Items.SHULKER_BOX));
+                n("saddle_bags", 1, "unseat", 3, 2, Items.BARREL),
+                new TraitDef("shulker_bags", 1, "saddle_bags", "mount_speed", 4, 2, Items.SHULKER_BOX, List.of(), 2));
 
         build("chicken", Items.FEATHER,
                 n("egg_drops", 3, "metabolic_preservation", 2, 5, Items.EGG, m(Stat.PRODUCTION, 1)),

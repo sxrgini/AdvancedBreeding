@@ -32,7 +32,7 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.world.entity.LivingEntity;
 
 public class GeneticsScreen extends Screen {
@@ -242,8 +242,8 @@ public class GeneticsScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
-        super.extractBackground(ctx, mouseX, mouseY, delta);
+    public void extractBackground(GuiGraphicsExtractor ctx) {
+        super.extractBackground(ctx);
         panel(ctx, left, top, W, H);
     }
 
@@ -260,14 +260,16 @@ public class GeneticsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor ctx) {
+        final int mouseX = ctx.mouseX();
+        final int mouseY = ctx.mouseY();
         if (stayButton != null) {
-            stayButton.visible = page == Page.MAIN && !isWild() && !editing;
+            stayButton.setVisible(page == Page.MAIN && !isWild() && !editing);
             int[] st = STAY.get(entity.getId());
-            stayButton.active = stayButton.visible && (st == null || st[1] == 1);
+            stayButton.active = stayButton.isVisible() && (st == null || st[1] == 1);
             stayButton.setMessage(stayLabel());
         }
-        super.extractRenderState(ctx, mouseX, mouseY, delta);
+        super.extractRenderState(ctx);
 
         Genome live = com.iiampanda.icbreed.platform.Att.get(entity, Genetics.GENOME);
         Genome genome = live != null ? live : openedGenome;
@@ -282,7 +284,7 @@ public class GeneticsScreen extends Screen {
         int level = genome.level();
         int barX = left + (W - XP_W) / 2;
         int barY = top + 16;
-        ctx.blitSprite(RenderPipelines.GUI_TEXTURED, XP_BG, barX, barY, XP_W, XP_H);
+        ctx.blitSprite(GuiPipeline.TEXTURED, XP_BG, barX, barY, XP_W, XP_H);
         float progress = 1.0F;
         int into = 0;
         int need = 0;
@@ -293,7 +295,7 @@ public class GeneticsScreen extends Screen {
         }
         int filled = (int) (progress * XP_W);
         if (filled > 0) {
-            ctx.blitSprite(RenderPipelines.GUI_TEXTURED, XP_FG, XP_W, XP_H, 0, 0, barX, barY, filled, XP_H);
+            ctx.blitSprite(GuiPipeline.TEXTURED, XP_FG, XP_W, XP_H, 0, 0, barX, barY, filled, XP_H);
         }
         String lvl = String.valueOf(level);
         int lx = left + (W - this.font.width(lvl)) / 2;
@@ -309,7 +311,7 @@ public class GeneticsScreen extends Screen {
         int tameY = barY + XP_H + 2;
         boolean overTame = false;
         if (growth != null) {
-            ctx.blitSprite(RenderPipelines.GUI_TEXTURED, XP_BG, barX, tameY, XP_W, XP_H);
+            ctx.blitSprite(GuiPipeline.TEXTURED, XP_BG, barX, tameY, XP_W, XP_H);
             int tf = (int) (Math.max(0, Math.min(100, growth)) / 100.0 * XP_W);
             if (tf > 0) {
                 ctx.fill(barX, tameY, barX + tf, tameY + 1, TAME_COLOR_TOP);
@@ -341,8 +343,8 @@ public class GeneticsScreen extends Screen {
         int bx = left + 8, by = top + 43, bw = 76, bh = 74;
         inset(ctx, bx, by, bw, bh);
         float size = (float) Math.max(entity.getBbWidth() * 1.15, entity.getBbHeight());
-        InventoryScreen.extractEntityInInventoryFollowsMouse(ctx, bx + 1, by + 1, bx + bw - 1, by + bh - 1,
-                (int) Math.max(8, 52 / size), 0.0625F, mouseX, mouseY, entity);
+        net.minecraft.client.gui.screens.social.EntityPortraitWidget.extractEntityInInventoryFollowsMouse(ctx, bx + 1, by + 1, bx + bw - 1, by + bh - 1,
+                (float) Math.max(8, 52 / size), 0.0625F, entity);
 
         Bloodline bl = genome.bloodline;
         Component[] labels = {
@@ -568,7 +570,7 @@ public class GeneticsScreen extends Screen {
                     : i == count - 1 ? (selected ? TAB_BOTTOM_SEL : TAB_BOTTOM)
                     : (selected ? TAB_MIDDLE_SEL : TAB_MIDDLE);
             int y = top + TAB_H * i + 8;
-            ctx.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, TAB_W, TAB_H);
+            ctx.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, TAB_W, TAB_H);
             net.minecraft.world.item.Item icon = switch (t) {
                 case TRAITS -> net.minecraft.world.item.Items.OAK_SAPLING;
                 case STATS -> net.minecraft.world.item.Items.BOOK;
@@ -676,9 +678,9 @@ public class GeneticsScreen extends Screen {
             int rank = traits.rank(d.id());
             boolean unlocked = d.missing(traits::rank) == null;
             Identifier frame = rank >= d.maxRank() ? FRAME_MAX : rank > 0 ? FRAME_ON : FRAME_OFF;
-            ctx.blitSprite(RenderPipelines.GUI_TEXTURED, frame, x, y, NODE, NODE);
+            ctx.blitSprite(GuiPipeline.TEXTURED, frame, x, y, NODE, NODE);
             Identifier effectIcon = effectSprite(d.id());
-            if (effectIcon != null) ctx.blitSprite(RenderPipelines.GUI_TEXTURED, effectIcon, x + 4, y + 4, 18, 18);
+            if (effectIcon != null) ctx.blitSprite(GuiPipeline.TEXTURED, effectIcon, x + 4, y + 4, 18, 18);
             else ctx.item(d.iconStack(), x + 5, y + 5);
             if (!unlocked) ctx.fill(x + 3, y + 3, x + NODE - 3, y + NODE - 3, 0x99000000);
             String r = rank + "/" + d.maxRank();

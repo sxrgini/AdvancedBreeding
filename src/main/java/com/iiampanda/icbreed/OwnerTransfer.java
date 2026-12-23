@@ -31,7 +31,7 @@ public final class OwnerTransfer {
     }
 
     private static boolean isOp(CommandSourceStack src) {
-        return net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS).test(src);
+        return net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS).test(src);
     }
 
     private static String quote(String s) {

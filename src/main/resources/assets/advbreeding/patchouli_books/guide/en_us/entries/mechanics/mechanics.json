@@ -1,0 +1,115 @@
+{
+  "name": "New Mob Mechanics",
+  "category": "advbreeding:mechanics",
+  "icon": "minecraft:nether_star",
+  "sortnum": 19,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)The GUI screen now shows a button to make tames $(thing)Wander$(), $(thing)Follow$() and $(thing)Stay$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:axolotl",
+      "name": "Axolotl",
+      "text": "$(bold)Axolotl$()$(br)$(li)Axolotls can now be put on your head and carried around$(br)$(li)Axolotls have new custom Phenotypes"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:bat",
+      "name": "Bats",
+      "text": "$(bold)Bats$()$(br)$(li)Can now be bred with Melon Slices, Apples, or Sweet Berries$(br)$(li)Baby Bats are visually distinct$(br)$(li)Bats can be worn on your shoulder$(br)$(li)Bats can be used as a Glider"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:bee",
+      "name": "Bees",
+      "text": "$(bold)Bees$()$(br)$(li)Adds a new multiblock structure by placing a Dripstone on the bottom of a Beehive, then placing a Cauldron beneath the Dripstone. It can then collect into a Honey Block"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:chicken",
+      "name": "Chickens",
+      "text": "$(bold)Chickens$()$(br)$(li)Chickens can now be sheared for feathers (5 minute cooldown)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:cow",
+      "name": "Cow/Mooshroom",
+      "text": "$(bold)Cow/Mooshroom$()$(br)$(li)Milking a Cow now has a 5 minute cooldown (can be reduced with Traits)"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:dolphin",
+      "name": "Dolphins",
+      "text": "$(bold)Dolphins$()$(br)$(li)Dolphins can now be bred using Raw Cod or Raw Salmon$(br)$(li)Dolphins can now be ridden"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:fox",
+      "name": "Fox",
+      "text": "$(bold)Fox$()$(br)$(li)Foxes can now attack like Wolves"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:frog",
+      "name": "Frog",
+      "text": "$(bold)Frog$()$(br)$(li)Tadpoles can now have a lead attached$(br)$(li)Frogs have new custom Phenotypes"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:happy_ghast",
+      "name": "Happy Ghast",
+      "text": "$(bold)Happy Ghast$()$(br)$(li)You can now place blocks on a Happy Ghast up to 8 blocks out and 19 blocks tall$(br)$(li)With blocks attached you can place Stairs and right click the Stairs to use them as a driver's seat"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:hoglin",
+      "name": "Hoglin",
+      "text": "$(bold)Hoglin$()$(br)$(li)Hoglins are now Passive when tamed$(br)$(li)Hoglins can be ridden$(br)$(li)Hoglins now attack like Wolves"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:horse",
+      "name": "Horses",
+      "text": "$(bold)Horses$()$(br)$(li)You can now add Barrels to Horses for mobile storage$(br)$(li)You can now add Shulker Boxes for mobile storage$(br)$(li)You have a 25% chance to dismount other riders with a spear"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:panda",
+      "name": "Panda",
+      "text": "$(bold)Panda$()$(br)$(li)Pandas can now be ridden$(br)$(li)Baby Pandas can have a lead attached$(br)$(li)Pandas can now attack like Wolves"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:parrot",
+      "name": "Parrots",
+      "text": "$(bold)Parrots$()$(br)$(li)Parrots now stay on your shoulder$(br)$(li)Baby Parrots are now visually different"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:pig",
+      "name": "Pig",
+      "text": "$(bold)Pig$()$(br)$(li)Pigs now attack like Wolves"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:polar_bear",
+      "name": "Polar Bear",
+      "text": "$(bold)Polar Bear$()$(br)$(li)Polar Bears can now be bred using Raw Cod or Raw Salmon$(br)$(li)Polar Bears can now be ridden$(br)$(li)Polar Bears now attack like Wolves"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:strider",
+      "name": "Strider",
+      "text": "$(bold)Strider$()$(br)$(li)Can now ride a Strider without a Warped Fungus on a Stick and steer properly"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "minecraft:sniffer",
+      "name": "Sniffer",
+      "text": "$(bold)Sniffer$()$(br)$(li)Can now dig up Iron, Gold, and Copper Nuggets$(br)$(li)Can now be ridden"
+    }
+  ]
+}
